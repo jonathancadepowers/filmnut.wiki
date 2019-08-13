@@ -1,0 +1,11 @@
+# Local
+
+* [RuboCop](https://rubocop.readthedocs.io/en/latest/basic_usage/): `rubocop -a`
+* [Brakeman](https://github.com/presidentbeef/brakeman): `brakeman`
+* [htmlbeautifier](https://github.com/aliariff/vscode-erb-beautify): COMMAND+SHIFT+P -> Format Document
+* [prettier-standard-vscode](https://github.com/numso/prettier-standard-vscode): COMMAND+SHIFT+P -> Format Document
+
+# After Commit
+
+* CodeClimate (TODO)
+* TravisCI (TODO)
