@@ -54,3 +54,7 @@ Primary Stylesheets:
 * `edit`: Shows a user the properties of an existing instance and allows him/her to enter updated property values.
 * `update`: Processes the submission of the corresponding `edit` controller, updating an existing instance with new property values.
 * `destroy`: Deletes an existing instance of an object.
+
+# Reminders
+
+* After a new controller is created, you must add it to the precompile list in `config/initializers/assets.rb`. This is necessary because all of the application's layouts have been configured to auto-load controller-specific stylesheets (e.g., when the `films_controller` is hit by a user, the corresponding views know to load the `/stylesheets/films.scss` stylesheet). This approach only works if each individual controller to the precompile list.
