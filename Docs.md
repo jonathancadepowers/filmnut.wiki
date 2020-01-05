@@ -33,14 +33,23 @@ Primary Stylesheets:
 
 	⁃	`layout_main`: Inserted in to the `main` layout. Contains styles for all end-user pages.
 
-Conventions:
+# Conventions
 
-* Action names:
-** `show`: Displays a single instance of an object to an end-user.
-** `all`: Displays many instances of an object to an end-user.
-** `new`: Shows a user a blank form that can be used to create a new instance.
-** `create`: Processes the submission of the corresponding `new` controller, creating a new instance with the user's submitted property values.
-** `destroy`: Deletes an existing instance of an object.
-** `edit`: Shows a user the properties of an existing instance and allows him/her to enter updated values.
-** `update`: Processes the submission of the corresponding `edit` controller, updating an existing instance with new property values.
-** `index`: List many instances of an object to an admin.
+## Action Names
+
+### Admin-Only Actions
+
+* `index`: List many instances of an object to an admin.
+
+### End User-Only Actions
+
+* `show`: Displays a single instance of an object to an end-user.
+* `all`: Displays many instances of an object to an end-user.
+
+### User Type Neutral Actions
+
+* `new`: Shows a user a blank form that can be used to create a new instance.
+* `create`: Processes the submission of the corresponding `new` controller, creating a new instance with the user's submitted property values.
+* `edit`: Shows a user the properties of an existing instance and allows him/her to enter updated values.
+* `update`: Processes the submission of the corresponding `edit` controller, updating an existing instance with new property values.
+* `destroy`: Deletes an existing instance of an object.
