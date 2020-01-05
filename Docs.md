@@ -1,18 +1,18 @@
 # Metaprogramming Concerns
 
-* Many of the objects supported by the application are remarkably similar with respect to their data structures, controller needs, and front-end layout/design. For example, within the application a Film has only minimal differences from a Book. As a result, the application employs many meta programming and DRY techniques to prevent significant code duplication when handling similar objects, including:
+Many of the objects supported by the application are remarkably similar with respect to their data structures, controller needs, and front-end layout/design. For example, within the application a `Film` has only minimal differences from a `Book`. As a result, the application employs many meta programming and DRY techniques to prevent significant code duplication when handling similar objects, including:
 
-* All of the similar objects have controllers that inherit from `StandardItemController` instead of from `ApplicationController` (note that `StandardItemController` itself inherits from `ApplicationController`).
+* Similar objects have controllers that inherit from `StandardItemController` instead of from `ApplicationController` (note that `StandardItemController` itself inherits from `ApplicationController`).
 
-* Defined within `StandardItemController` are generic (and in some cases polymorphic) actions which perform standard CRUD operations. All of the similar objects leverage/inherit these generic actions, instead of defining their own.
+* Defined within `StandardItemController` are generic (and in some cases polymorphic) actions which perform standard CRUD operations. All of the similar objects leverage/inherit these generic actions (often using `super`), instead of defining their own.
 
-* `StandardItemController` defines `layout "admin”`. Some of the individual actions associated with the similar objects override this layout, instead pointing to the `main` layout. Both of these layouts are defined later in this article.
+* `StandardItemController` defines `layout "admin”`. Some of the individual actions associated with the similar objects override this layout, instead of pointing to the `main` layout. Both of these layouts are defined later in this article.
 
-* `StandardItemController` sets `before_action :authenticate_user!`, which causes most of the actions within the similar object controllers to challenge for authentication. Any of the actions that override the `admin` layout within these controllers are also configured to skip authentication (via a call to `skip_before_action :authenticate_user!`).
+* `StandardItemController` sets `before_action :authenticate_user!`, which causes most of the actions within the similar object controllers to challenge users for authentication. Any of the actions that override the `admin` layout within these controllers are also configured to skip authentication (via a call to `skip_before_action :authenticate_user!`).
 
-* The following is a list of similar objects that inherit from `StandardItemController`: BlogPosts, Books, Films, TvShows, Users.
+* The following is a list of similar objects whose controller inherit from `StandardItemController`: `BlogPosts`, `Books`, `Films`, `TvShows`, `Users`.
 
-* Many of the similar objects use partials to prevent ERB duplication. Below are various notes on how partials are being used:
+* Many of the similar objects use partials to prevent ERB duplication.
 
 * Any similar object that accepts admin-initiated instance creation and instance updating leverages a partial named `_form`. Each object’s `new` and `edit` views render `_form` instead of sharing duplicate form code.
 
@@ -30,9 +30,9 @@ Primary Stylesheets:
 
 * `application.scss`: Rails’ default stylesheet, which contains styling that should apply to all pages.
 
-* `layout_admin`: Inserted in to the `admin` layout. Contains styles for all administrative pages.
+* `layout_admin`: Inserted into the `admin` layout. Contains styles for all administrative pages.
 
-* `layout_main`: Inserted in to the `main` layout. Contains styles for all end-user pages.
+* `layout_main`: Inserted into the `main` layout. Contains styles for all end-user pages.
 
 # Conventions
 
