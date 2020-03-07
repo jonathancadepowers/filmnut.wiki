@@ -58,5 +58,4 @@ Primary Stylesheets:
 # Reminders
 
 * After a new controller is created, you must add it to the precompile list in `config/initializers/assets.rb`. This is necessary because all of the application's layouts have been configured to auto-load controller-specific stylesheets (e.g., when the `films_controller` is hit by a user, the corresponding views know to load the `/stylesheets/films.scss` stylesheet). This approach only works if each individual controller to the precompile list.
-* Whenever you add a new "standard item" to the application, be sure to add it to the to the `nice_controller_name` method (stored in `standard_item_helper.rb`). Failure to do so will result in the "flash" message that appears upon CRUD actions to contain a missing noun (e.g., `The new
-_________ was added.`).
+* Whenever adding a new "standard item", add it to the to the `nice_controller_name` method (stored in `standard_item_helper.rb`). Failure to do so will result in the "flash" message that appears upon CRUD actions to contain a missing noun (e.g., `The new ______ was added.`).
