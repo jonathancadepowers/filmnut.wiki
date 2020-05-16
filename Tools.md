@@ -10,3 +10,7 @@
 
 * CodeClimate (TODO)
 * TravisCI (TODO)
+
+# Postgres
+
+* `psql -h localhost` => Start Postgres CLI
